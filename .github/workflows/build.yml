@@ -514,8 +514,8 @@ jobs:
             kmod-mtk-t7xx umbim \
             ksmbd-server ksmbd-hotplug luci-app-ksmbd \
             luci-app-diskman hd-idle luci-app-hd-idle \
-            p910nd luci-app-p910nd kmod-usb-printer \
-            luci-theme-argon luci-app-argon-config \
+            p910nd luci-app-p910nd printer-support kmod-usb-printer \
+            luci-theme-argon \
             kmod-tcp-bbr kmod-sched"
           FEAT_MISS=""
           for p in $CORE_PKGS; do

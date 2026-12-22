@@ -198,10 +198,9 @@ if [ ! -f .config ]; then
 else
   echo "::group::注入默认功能包"
 
-  # --- 主题 / 中文 ---
+  # --- 主题（luci-theme-argon 已内置 argon-config 设置页：PKG_PROVIDES:=luci-app-argon-config）---
   set_cfg \
-    "CONFIG_PACKAGE_luci-theme-argon=y" \
-    "CONFIG_PACKAGE_luci-app-argon-config=y"
+    "CONFIG_PACKAGE_luci-theme-argon=y"
 
   # --- 概览页 / CPU 频率 / NPU / 超频界面 ---
   set_cfg \
@@ -282,8 +281,9 @@ else
     "CONFIG_PACKAGE_hd-idle=y" \
     "CONFIG_PACKAGE_luci-app-hd-idle=y"
 
-  # --- USB 打印机共享（p910nd + usblp）---
+  # --- USB 打印机共享（p910nd + usblp；kmod-usb-printer 依赖 printer-support 门控包）---
   set_cfg \
+    "CONFIG_PACKAGE_printer-support=y" \
     "CONFIG_PACKAGE_kmod-usb-printer=y" \
     "CONFIG_PACKAGE_p910nd=y" \
     "CONFIG_PACKAGE_luci-app-p910nd=y"
