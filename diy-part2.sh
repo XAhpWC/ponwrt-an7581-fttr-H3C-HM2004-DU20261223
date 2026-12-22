@@ -332,7 +332,16 @@ else
 fi
 
 # 8. EIP93 / cryptodev（默认开；由 scripts/diy-part2-crypto.sh 写入包 + 内核符号）
+#    ⚠ 本脚本运行时 cwd = ponwrt 源码根，脚本自身在 $GITHUB_WORKSPACE，
+#      所以必须按脚本所在目录找 scripts/，不能用相对路径 scripts/...
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CRYPTO_SH="$SCRIPT_DIR/scripts/diy-part2-crypto.sh"
 #    用 -f 不用 -x：git checkout / Windows 打包会丢可执行位。
-[ -f scripts/diy-part2-crypto.sh ] && . ./scripts/diy-part2-crypto.sh || true
+if [ -f "$CRYPTO_SH" ]; then
+  # shellcheck disable=SC1090
+  . "$CRYPTO_SH" || true
+else
+  echo "::warning::未找到 $CRYPTO_SH，跳过 EIP93 / cryptodev 注入"
+fi
 
 echo "🎉 diy-part2.sh 执行完毕 (author=$FW_AUTHOR proxy=$PROXY_PLUGIN eip93=$OPT_CRYPTO_EIP93)"
