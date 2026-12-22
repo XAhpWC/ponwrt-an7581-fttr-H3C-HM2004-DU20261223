@@ -1,0 +1,5 @@
+# 统一换行：CI 里跑的是 Linux bash，脚本一旦被 Windows 端存成 CRLF
+# 就会报 "$'\r': command not found" / "No such file or directory"。
+*.sh  text eol=lf
+*.jq  text eol=lf
+*.yml text eol=lf

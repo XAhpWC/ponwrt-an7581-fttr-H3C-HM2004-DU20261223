@@ -1,0 +1,21 @@
+#!/bin/sh
+# CPU 频率调节默认：ondemand + 采样参数（policy0）。
+# 与 luci-app-cpufreq（界面）及 luci-app-airoha-npu（开机重放）共用
+# /etc/config/cpufreq 的 cpufreq 配置段。
+if [ -f /etc/config/cpufreq ]; then
+	uci -q set cpufreq.global.set='1'
+	uci -q set cpufreq.cpufreq.governor0='ondemand'
+	uci -q set cpufreq.cpufreq.sdfactor0='10'
+	uci -q set cpufreq.cpufreq.upthreshold0='50'
+	uci -q commit cpufreq
+fi
+
+GOV_DIR=/sys/devices/system/cpu/cpufreq/policy0
+if [ -w "$GOV_DIR/scaling_governor" ]; then
+	case " $(cat "$GOV_DIR/scaling_available_governors" 2>/dev/null) " in
+		*" ondemand "*) echo ondemand > "$GOV_DIR/scaling_governor" 2>/dev/null ;;
+	esac
+	echo 10 > "$GOV_DIR/ondemand/sampling_down_factor" 2>/dev/null
+	echo 50 > "$GOV_DIR/ondemand/up_threshold" 2>/dev/null
+fi
+exit 0

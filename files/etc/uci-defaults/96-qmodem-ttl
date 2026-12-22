@@ -1,0 +1,10 @@
+#!/bin/sh
+# TTL 修整默认开启：br-lan 转发出去的 IPv4 TTL / IPv6 hoplimit 统一改写为 64
+# （luci-app-qmodem-ttlfw4 提供，nftables postrouting mangle 链）
+if [ -f /etc/config/qmodem_ttl ]; then
+	uci -q set qmodem_ttl.main.enable='1'
+	uci -q set qmodem_ttl.main.ttl='64'
+	uci -q commit qmodem_ttl
+fi
+[ -x /etc/init.d/qmodem_ttl ] && /etc/init.d/qmodem_ttl enable
+exit 0

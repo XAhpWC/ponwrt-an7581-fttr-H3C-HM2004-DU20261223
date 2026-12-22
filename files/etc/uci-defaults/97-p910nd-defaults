@@ -1,0 +1,11 @@
+#!/bin/sh
+# USB 打印机共享默认开启：p910nd 监听 9100 端口，设备 /dev/usb/lp0
+if [ -f /etc/config/p910nd ]; then
+	uci -q set p910nd.@p910nd[0].device='/dev/usb/lp0'
+	uci -q set p910nd.@p910nd[0].port='0'
+	uci -q set p910nd.@p910nd[0].bidirectional='1'
+	uci -q set p910nd.@p910nd[0].enabled='1'
+	uci -q commit p910nd
+fi
+[ -x /etc/init.d/p910nd ] && /etc/init.d/p910nd enable
+exit 0

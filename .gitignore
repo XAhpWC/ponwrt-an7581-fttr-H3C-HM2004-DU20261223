@@ -1,0 +1,6 @@
+/_*
+/build-logs/
+*.zip
+*.log
+*.pyc
+__pycache__/

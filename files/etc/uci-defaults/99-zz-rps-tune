@@ -1,0 +1,11 @@
+#!/bin/sh
+# RPS / Packet Steering 调优：所有 CPU 参与收包分发 + 每队列 flow 表 2048。
+# 名字以 99-zz 开头，排在 ponwrt 自带的 99-mt7916-cpu-affinity 之后执行，
+# 覆盖其对 hg5585f 系列设置的 packet_steering=0。
+uci -q batch <<'UCI'
+set network.@globals[0].packet_steering='2'
+set network.@globals[0].steering_flows='2048'
+commit network
+UCI
+/etc/init.d/packet_steering enable 2>/dev/null || true
+exit 0

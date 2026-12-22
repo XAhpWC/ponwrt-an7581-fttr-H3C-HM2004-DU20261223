@@ -1,0 +1,21 @@
+#!/bin/sh
+# 硬盘休眠默认开启：sda / sdb / sdc 空闲 10 分钟停转
+if [ -f /etc/config/hd-idle ]; then
+	uci -q set hd-idle.@hd-idle[0].disk='sda'
+	uci -q set hd-idle.@hd-idle[0].enabled='1'
+	uci -q set hd-idle.@hd-idle[0].idle_time_interval='10'
+	uci -q set hd-idle.@hd-idle[0].idle_time_unit='minutes'
+
+	for d in sdb sdc; do
+		if ! uci -q show hd-idle | grep -q "'$d'"; then
+			uci -q add hd-idle hd-idle >/dev/null
+			uci -q set hd-idle.@hd-idle[-1].disk="$d"
+			uci -q set hd-idle.@hd-idle[-1].enabled='1'
+			uci -q set hd-idle.@hd-idle[-1].idle_time_interval='10'
+			uci -q set hd-idle.@hd-idle[-1].idle_time_unit='minutes'
+		fi
+	done
+
+	uci -q commit hd-idle
+fi
+exit 0

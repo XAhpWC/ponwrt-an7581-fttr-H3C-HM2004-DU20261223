@@ -1,0 +1,29 @@
+#!/bin/sh
+# SMB 开箱即用：ksmbd 全局配置 + 默认共享 /mnt/shared（guest 可读写）
+mkdir -p /mnt/shared 2>/dev/null
+if [ -f /etc/config/ksmbd ]; then
+	uci -q batch <<'UCI'
+set ksmbd.globals.workgroup='WORKGROUP'
+set ksmbd.globals.description='PonWrt SMB'
+set ksmbd.globals.interface='lan'
+set ksmbd.globals.allow_guest_ipc='1'
+UCI
+	if ! uci -q get ksmbd.shared >/dev/null 2>&1; then
+		uci -q batch <<'UCI'
+set ksmbd.shared='share'
+set ksmbd.shared.name='shared'
+set ksmbd.shared.path='/mnt/shared'
+set ksmbd.shared.comment='PonWrt Shared'
+set ksmbd.shared.browseable='yes'
+set ksmbd.shared.read_only='no'
+set ksmbd.shared.writeable='yes'
+set ksmbd.shared.guest_ok='yes'
+set ksmbd.shared.create_mask='0666'
+set ksmbd.shared.dir_mask='0777'
+set ksmbd.shared.force_root='1'
+UCI
+	fi
+	uci -q commit ksmbd
+fi
+[ -x /etc/init.d/ksmbd ] && /etc/init.d/ksmbd enable
+exit 0
